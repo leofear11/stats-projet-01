@@ -1,3 +1,5 @@
+import numpy as np
+
 # Temps de reponse en ms (n = 40 requetes)
 donnees = [59, 55, 48, 61, 42, 59, 40, 50, 51, 41,
 85, 66, 33, 42, 46, 43, 47, 69, 111, 124,
@@ -8,6 +10,7 @@ donnees = [59, 55, 48, 61, 42, 59, 40, 50, 51, 41,
 n = len(donnees)
 
 # Ordonner la série.
+ord_X = sorted(donnees)
 print(sorted(donnees))
 
 # La valeur min de la série ordonnée
@@ -37,4 +40,26 @@ print(f"Nombre entre 50 et 60 : {nb_50_60}, a-i : {60-50}, f-i : {nb_50_60/n}, d
 print(f"Nombre entre 60 et 80 : {nb_60_80}, a-i : {80-60}, f-i : {nb_60_80/n}, d-i : {nb_60_80/(80-60)}, N-i : {nb_60_80+nb_50_60+nb_40_50+nb_0_40}")
 print(f"Nombre entre 80 et 260 : {nb_80_260}, a-i : {260-80}, f-i : {nb_80_260/n}, d-i : {nb_80_260/(260-80)}, N-i : {nb_80_260+nb_60_80+nb_50_60+nb_40_50+nb_0_40}")
 
+arr = np.array(donnees)
 
+# La moyenne par série brute
+
+print(arr.mean())
+print(np.median(arr))
+
+# Récupère les valeurs uniques et leur nombre d'apparitions
+valeurs, comptes = np.unique(arr, return_counts=True)
+
+# Trouve l'index du compteur le plus élevé
+index_max = np.argmax(comptes)
+
+mode = valeurs[index_max]
+print(f"Mode : {mode} (apparaît {comptes[index_max]} fois)")
+# Résultat : Mode : 20 (apparaît 3 fois)
+
+# Les quartilles Q1 et Q3
+Q1, Q3 = np.quantile(ord_X, [0.25, 0.75])
+
+print(f"Q1 (25%) : {Q1}")
+print(f"Q3 (75%) : {Q3}")
+print(np.var(ord_X))
